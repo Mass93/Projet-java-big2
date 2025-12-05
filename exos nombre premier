@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+<div class="login-box">
+  <h2>Premier</h2>
+   <!-- Formulaire -->
+  <div class="user-box">
+      <label for=""></label>
+      <input type="text" name="" required="" id="nombre1" placeholder="entrer le nombre">
+      <button onclick="verifierpremier()">Verifier</button>
+    </div>
+    </form>
+    <p id="resultat"></p>
+<script>
+
+    function verifierpremier() {
+     let number = document.getElementById("nombre1").value;
+     let resultat = document.getElementById("resultat");
+
+      if (estPremier(number)) {
+         resultat.textContent = "Le nombre " + number + " est premier";
+     } else {
+         resultat.textContent = "Le nombre " + number + " est pas premier";
+     }
+ }
+ 
+ function estPremier(number,  compteur = 0) {
+    for( let i = 1;i <= number; i++)
+     if (number % i ===0){
+        compteur ++;
+     }
+         if (compteur === 2){
+             return true;
+         }
+         else{
+            return false;
+         }
+ }
+ 
+ 
+</script>
+
+
+</body>
+</html>
